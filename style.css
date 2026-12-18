@@ -1,0 +1,660 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 56px;
+    padding: 0 16px;
+    position: sticky;
+    top: 0;
+    background: white;
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    margin-left: 8px;
+}
+
+.logo img {
+    width: 100px;
+    margin-left: 10px;
+}
+
+.navbar .searchbar {
+    display: flex;
+    height: 32px;
+    align-items: center;
+}
+
+.search {
+    display: flex;
+    border: 1px solid #cccccc;
+    width: 600px;
+    margin-right: 10px;
+    height: 100%;
+}
+
+.search input {
+    border: none;
+    width: 90%;
+    padding-left: 10px;
+}
+
+.search button {
+    border: none;
+    border-left: 1px solid #cccccc;
+    width: 10%;
+}
+
+.search button i {
+    margin: 0;
+}
+
+.material-icons {
+    color: #606060;
+    margin-right: 10px;
+}
+
+.mainbody {
+    height: calc(100vh - 56px);
+    display: flex;
+    overflow: hidden;
+}
+
+.categories {
+    width: 240px;
+    height: 100%;
+    background: white;
+    overflow-y: scroll;
+}
+
+.category-section {
+    border-bottom: 1px solid #ccc;
+    margin-top: 10px;
+}
+
+.category-section .category:last-child {
+    margin-bottom: 10px;
+}
+
+.category_heading {
+    margin: 10px 0px 10px 25px;
+    color: #606060;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.category {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 24px;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.category:hover {
+    background: #f9f9f9;
+}
+
+.active {
+    background: #d0d0d0;
+    font-weight: 500;
+}
+
+.active:hover {
+    background: #d0d0d0;
+}
+
+.active i {
+    color: red;
+}
+
+.category i {
+    margin-right: 24px;
+}
+
+.cagories-footer {
+    padding: 25px;
+}
+
+.footer-section {
+    margin-bottom: 12px;
+}
+
+.footer-section span {
+    font-size: 13px;
+    font-weight: 500;
+    margin-right: 5px;
+    color: #606060;
+    cursor: pointer;
+}
+
+.copyright {
+    color: #606060;
+    font-size: 13px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.videos {
+    width: calc(100vw - 240px);
+    height: 100%;
+    background: #f9f9f9;
+    border-top: 1px solid #cccccc;
+    overflow-y: scroll;
+}
+
+.video-grid {
+    display: flex;
+    padding: 15px;
+    flex-wrap: wrap;
+}
+
+.video {
+    width: calc(25% - 12px);
+    margin-right: 12px;
+    cursor: pointer;
+    margin-bottom: 35px;
+}
+
+.video .thumbnail img {
+    width: 100%;
+}
+
+.videos .details {
+    display: flex;
+    margin-top: 5px;
+    width: 90%;
+}
+
+.video .profile {
+    margin-right: 12px;
+}
+
+.video .profile img {
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+}
+
+.video .video-details p {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+}
+
+.video .posted-by {
+    font-size: 14px;
+    font-weight: 500;
+    color: #606060;
+}
+
+/* Personal photo feed and responsive layout */
+.navbar {
+    z-index: 10;
+    gap: 12px;
+}
+
+.navbar .searchbar {
+    flex: 1;
+    max-width: 650px;
+    min-width: 0;
+}
+
+.search {
+    width: 100%;
+    min-width: 0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.search input {
+    min-width: 0;
+    flex: 1;
+}
+
+.search button {
+    min-width: 40px;
+}
+
+.navigation-icons {
+    display: flex;
+}
+
+.categories {
+    flex-shrink: 0;
+}
+
+.video .thumbnail img {
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #eee;
+    border-radius: 10px;
+    display: block;
+}
+
+.video .profile img {
+    object-fit: cover;
+}
+
+.video .posted-by {
+    font-weight: 400;
+    line-height: 20px;
+}
+
+@media (max-width: 1200px) {
+    .video {
+        width: calc(33.333% - 12px);
+    }
+}
+
+@media (max-width: 900px) {
+    .categories {
+        width: 180px;
+    }
+
+    .videos {
+        width: calc(100% - 180px);
+    }
+
+    .video {
+        width: calc(50% - 12px);
+    }
+
+    .navigation-icons i:nth-child(-n+2) {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .categories {
+        display: none;
+    }
+
+    .videos {
+        width: 100%;
+    }
+
+    .video-grid {
+        padding: 12px;
+    }
+
+    .video {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .navbar {
+        padding: 0 8px;
+        gap: 6px;
+    }
+
+    .navbar .logo {
+        margin: 0;
+    }
+
+    .logo img {
+        width: 75px;
+        margin-left: 0;
+    }
+
+    .navbar .logo i,
+    .searchbar>i,
+    .navigation-icons i:not(:last-child) {
+        display: none;
+    }
+
+    .search {
+        margin-right: 0;
+    }
+
+    .material-icons {
+        margin-right: 4px;
+    }
+}
+
+/* Four-photo chapter thumbnails */
+.videos {
+    background: #fff;
+}
+
+/* Topic filter chips (CSS-only; no JavaScript) */
+.topic-filters {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding: 14px 22px 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.topic-radio {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.topic-chip {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    background: #f2f2f2;
+    color: #0f0f0f;
+    cursor: pointer;
+    border: 1px solid transparent;
+    user-select: none;
+}
+
+.topic-chip:hover {
+    background: #e5e5e5;
+}
+
+/* Bold pill when its radio is selected (label sits right after input). */
+#topic-all:checked + .topic-chip,
+#topic-graduation:checked + .topic-chip,
+#topic-teaching:checked + .topic-chip,
+#topic-science:checked + .topic-chip,
+#topic-tech:checked + .topic-chip,
+#topic-baking:checked + .topic-chip,
+#topic-milestones:checked + .topic-chip {
+    background: #0f0f0f;
+    color: #fff;
+}
+
+/*
+  When a topic radio is checked inside .videos, hide cards
+  whose data-topic does not match. "All" shows every card.
+*/
+.videos:has(#topic-graduation:checked) .video:not([data-topic="graduation"]) {
+    display: none;
+}
+
+.videos:has(#topic-teaching:checked) .video:not([data-topic="teaching"]) {
+    display: none;
+}
+
+.videos:has(#topic-science:checked) .video:not([data-topic="science"]) {
+    display: none;
+}
+
+.videos:has(#topic-tech:checked) .video:not([data-topic="tech"]) {
+    display: none;
+}
+
+.videos:has(#topic-baking:checked) .video:not([data-topic="baking"]) {
+    display: none;
+}
+
+.videos:has(#topic-milestones:checked) .video:not([data-topic="milestones"]) {
+    display: none;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px 18px;
+    padding: 22px;
+}
+
+.video {
+    width: auto;
+    margin: 0;
+    min-width: 0;
+}
+
+.video .thumbnail.collage {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    aspect-ratio: 16/10;
+    gap: 3px;
+    background: #fff;
+    overflow: hidden;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.video .thumbnail.collage:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.video .thumbnail.collage img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center 38%;
+    border-radius: 0;
+}
+
+.chapter-label {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    max-width: 90%;
+    background: rgba(0, 0, 0, .82);
+    color: white;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.video .video-details p {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+}
+
+.videos .details {
+    margin-top: 12px;
+    width: 100%;
+}
+
+.tech-tile {
+    background: #15243c;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    padding: 5px;
+}
+
+.tech-tile:nth-child(2) {
+    background: #244b83;
+}
+
+.tech-tile:nth-child(3) {
+    background: #634b17;
+}
+
+.tech-tile:nth-child(4) {
+    background: #164d49;
+}
+
+.tech-tile strong {
+    font-size: clamp(10px, 1.3vw, 19px);
+}
+
+@media(max-width:1100px) {
+    .video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:600px) {
+    .video-grid {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+}
+
+/* Sun and moon switch in the navigation bar */
+.theme-toggle {
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* Hide the real checkbox. The label below is what you click. */
+.theme-checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.theme-switch {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid #cccccc;
+    border-radius: 16px;
+    background: #f9f9f9;
+    cursor: pointer;
+}
+
+.theme-switch .material-icons {
+    margin: 0;
+    font-size: 18px;
+}
+
+/* In light mode the sun is the active icon. */
+.theme-switch .moon {
+    opacity: 0.35;
+}
+
+/*
+  :has() watches the checkbox from the body.
+  When it is checked, these rules turn the page dark.
+  No JavaScript is involved.
+*/
+body:has(#dark-mode-toggle:checked) {
+    background: #0f0f0f;
+    color: #f1f1f1;
+}
+
+body:has(#dark-mode-toggle:checked) .navbar,
+body:has(#dark-mode-toggle:checked) .categories,
+body:has(#dark-mode-toggle:checked) .videos {
+    background: #0f0f0f;
+    color: #f1f1f1;
+}
+
+body:has(#dark-mode-toggle:checked) .videos {
+    border-top-color: #303030;
+}
+
+body:has(#dark-mode-toggle:checked) .category-section {
+    border-bottom-color: #303030;
+}
+
+body:has(#dark-mode-toggle:checked) .category:hover {
+    background: #272727;
+}
+
+body:has(#dark-mode-toggle:checked) .active,
+body:has(#dark-mode-toggle:checked) .active:hover {
+    background: #3a3a3a;
+}
+
+body:has(#dark-mode-toggle:checked) .material-icons,
+body:has(#dark-mode-toggle:checked) .category_heading,
+body:has(#dark-mode-toggle:checked) .posted-by,
+body:has(#dark-mode-toggle:checked) .footer-section span,
+body:has(#dark-mode-toggle:checked) .copyright {
+    color: #aaaaaa;
+}
+
+body:has(#dark-mode-toggle:checked) .active i {
+    color: red;
+}
+
+body:has(#dark-mode-toggle:checked) .video .video-details p {
+    color: #f1f1f1;
+}
+
+body:has(#dark-mode-toggle:checked) .search {
+    border-color: #303030;
+    background: #121212;
+}
+
+body:has(#dark-mode-toggle:checked) .search input {
+    background: #121212;
+    color: #f1f1f1;
+}
+
+body:has(#dark-mode-toggle:checked) .search input::placeholder {
+    color: #888888;
+}
+
+body:has(#dark-mode-toggle:checked) .search button {
+    background: #222222;
+    border-left-color: #303030;
+}
+
+/* Keep the YouTube wordmark readable on the dark bar. */
+body:has(#dark-mode-toggle:checked) .logo img {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+body:has(#dark-mode-toggle:checked) .theme-switch {
+    background: #272727;
+    border-color: #303030;
+}
+
+/* In dark mode the moon is the active icon. */
+body:has(#dark-mode-toggle:checked) .theme-switch .sun {
+    opacity: 0.35;
+}
+
+body:has(#dark-mode-toggle:checked) .theme-switch .moon {
+    opacity: 1;
+    color: #f1f1f1;
+}
+
+body:has(#dark-mode-toggle:checked) .topic-chip {
+    background: #272727;
+    color: #f1f1f1;
+}
+
+body:has(#dark-mode-toggle:checked) .topic-chip:hover {
+    background: #3f3f3f;
+}
+
+body:has(#dark-mode-toggle:checked) #topic-all:checked + .topic-chip,
+body:has(#dark-mode-toggle:checked) #topic-graduation:checked + .topic-chip,
+body:has(#dark-mode-toggle:checked) #topic-teaching:checked + .topic-chip,
+body:has(#dark-mode-toggle:checked) #topic-science:checked + .topic-chip,
+body:has(#dark-mode-toggle:checked) #topic-tech:checked + .topic-chip,
+body:has(#dark-mode-toggle:checked) #topic-baking:checked + .topic-chip,
+body:has(#dark-mode-toggle:checked) #topic-milestones:checked + .topic-chip {
+    background: #f1f1f1;
+    color: #0f0f0f;
+}
